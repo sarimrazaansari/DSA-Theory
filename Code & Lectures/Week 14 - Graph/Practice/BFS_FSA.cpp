@@ -34,7 +34,7 @@ class Graph{
         }
 
 
-        void addEdge(int i, int j){
+        void addEdge(int i, int j){ //undirected
             adjency[i][j]=1;
             adjency[j][i]=1;
         }

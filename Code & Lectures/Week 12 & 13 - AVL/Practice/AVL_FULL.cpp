@@ -101,6 +101,66 @@ class AVL{
         return node;
     }
 
+    Node* remove(Node* node, int key){
+        if(node==NULL) return node;
+
+        if(key<node->key) node->left=remove(node->left,key);
+        else if(key>node->key) node->right=remove(node->right,key);
+
+        else{ //node.key==key
+
+            //one or two child
+            if(node->left==NULL){ //have to save right
+                Node* temp=node->right;
+                delete node;
+                node=temp; //attach by above function
+            }
+            else if(node->right==NULL){ //have to save left
+                Node* temp=node->left;
+                delete node;
+                node=temp;
+            }
+
+            //two child
+            else{
+                Node* IS=node->right; //inorder successor -> right sub tree ka smallest elemnt that is left most
+                while(IS->left!=NULL) 
+                    IS=IS->left;
+                
+                node->key=IS->key; //succssfully get IS key, now delete IS
+                node->right=remove(node->right,IS->key); //traverse right sub tree bcz it exists their
+            }
+        }
+        //now rotation
+            
+        //update height
+        if(node==NULL) return node;
+        node->height=1+max(getHeight(node->left),getHeight(node->right));
+
+        //rotations
+        int balanceFactor=getBF(node);
+
+        if(balanceFactor>1){    //LL | LR
+            if(key<node->left->key) //LL
+                return rightRotate(node);
+            else{                   //LR
+                node->left=leftRotate(node->left);
+                return rightRotate(node);
+            }
+        }
+
+        else if(balanceFactor<-1){  //RR | RL
+            if(key>node->right->key){   //RR
+                return leftRotate(node);
+            }
+            else{                       //RL
+                node->right=rightRotate(node->right);
+                return leftRotate(node);
+            }
+        }
+        return node;
+    }
+
 
     void inOrder(Node* node){
         if(node==nullptr) return;
@@ -115,6 +175,9 @@ class AVL{
 
         void insert(int key){
             root=add(root,key);
+        }
+        void deletes(int key){
+            root=remove(root,key);
         }
         void display(){
             inOrder(root);
@@ -133,5 +196,11 @@ int main(){
 
 	cout << "In-Order Traversal of the AVL tree: ";
 	a.display();
+
 	cout << endl;
+
+	cout << "\nIn-Order Traversal of the AVL tree (After deletion): ";
+    a.deletes(30);
+    a.display();
+
 }
