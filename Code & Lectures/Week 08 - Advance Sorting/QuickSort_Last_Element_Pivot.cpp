@@ -1,6 +1,6 @@
 #include <iostream>
 using namespace std;
-
+// {8, 3, 1, 7, 0, 10, 2}
 //pivot ke left side pr smaller element and right pr bigger elements
 
 int partition(int arr[], int low, int high)

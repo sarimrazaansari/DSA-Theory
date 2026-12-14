@@ -1,6 +1,6 @@
 #include <iostream>
 using namespace std;
-
+//Linked List   //priority Lowest
 // Node structure to represent each element in the priority queue
 struct Node {
     int data;

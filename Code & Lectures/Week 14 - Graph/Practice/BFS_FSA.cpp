@@ -24,12 +24,8 @@ class Graph{
         Graph(int ver){
             vertices = ver;
 
-            for (int i = 0; i < vertices; i++){
-                visited[i]=false;
-                for(int j=0; j<vertices; j++){
-                    adjency[i][j]=0;
-                }
-            }
+            visited[MAX]=false;
+            adjency[MAX][MAX]=0;
             
         }
 

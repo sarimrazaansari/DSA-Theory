@@ -4,6 +4,10 @@ using namespace std;
 
 #define V 9
 
+//distance[] -> array of shortest distance 
+//explored[] -> array of vertices that are explored or not
+//if any is explored that means its shortest is alr found
+
 int minDist(int* distance, bool* explored){
     int min=INT_MAX;
     int smallestVertex;
